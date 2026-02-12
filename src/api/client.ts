@@ -222,6 +222,7 @@ export class GetKlarClient {
   private apiToken: string;
   private refreshToken?: string;
   private baseUrl = 'https://open-api.getklar.com';
+  private attributionBaseUrl = 'https://api.getklar.com';
   private timeout: number;
   private accessToken?: string;
   private accessTokenExpiry?: number;
@@ -259,12 +260,12 @@ export class GetKlarClient {
     const timeoutId = setTimeout(() => controller.abort(), this.timeout);
 
     try {
-      const response = await fetch(`${this.baseUrl}/auth/token`, {
+      const response = await fetch(`${this.attributionBaseUrl}/public/auth/token`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'token': this.refreshToken,
         },
-        body: JSON.stringify({ refreshToken: this.refreshToken }),
         signal: controller.signal,
       });
 
@@ -277,7 +278,8 @@ export class GetKlarClient {
       const data = await response.json() as TokenResponse;
       this.accessToken = data.accessToken;
       // Set expiry to 30 seconds before actual expiry to be safe
-      this.accessTokenExpiry = Date.now() + (data.expiresIn - 30) * 1000;
+      // expiresIn is in milliseconds (300000 = 5 min), subtract 30s safety margin
+      this.accessTokenExpiry = Date.now() + data.expiresIn - 30000;
       return this.accessToken;
     } catch (error) {
       clearTimeout(timeoutId);
@@ -289,8 +291,9 @@ export class GetKlarClient {
   private async request<T>(path: string, options: RequestOptions = {}): Promise<T> {
     const { method = 'GET', body, params, useAttributionAuth = false } = options;
 
-    // Build URL with query params
-    const url = new URL(`${this.baseUrl}${path}`);
+    // Build URL with query params - use attribution base URL for attribution endpoints
+    const effectiveBaseUrl = useAttributionAuth ? this.attributionBaseUrl : this.baseUrl;
+    const url = new URL(`${effectiveBaseUrl}${path}`);
     if (params) {
       for (const [key, value] of Object.entries(params)) {
         if (value !== undefined && value !== null && value !== '') {
@@ -650,7 +653,7 @@ export class GetKlarClient {
       date_breakdown: options.dateBreakdown,
     };
 
-    return this.request<AttributionReport>('/attribution/report', {
+    return this.request<AttributionReport>('/public/attribution', {
       params,
       useAttributionAuth: true,
     });
