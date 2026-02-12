@@ -1,0 +1,54 @@
+{
+  "name": "getklar-mcp",
+  "version": "1.0.0",
+  "description": "Model Context Protocol server for GetKlar API",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "getklar-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "getklar",
+    "klar",
+    "mcp",
+    "model-context-protocol",
+    "analytics",
+    "attribution",
+    "claude",
+    "ai"
+  ],
+  "author": "Lars Mueller",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/doinglean/getklar-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/doinglean/getklar-mcp/issues"
+  },
+  "homepage": "https://github.com/doinglean/getklar-mcp#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  }
+}
