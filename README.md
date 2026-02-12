@@ -188,51 +188,53 @@ Once configured, you can interact with GetKlar naturally:
 
 ## Available Tools
 
+The MCP server provides **16 tools** covering all 18 GetKlar API endpoints (Orders v1/v2 are combined via a `version` parameter for better UX):
+
 ### Orders
 
-| Tool | Description |
-|------|-------------|
-| `getklar_orders_status` | Get status of last order submissions |
-| `getklar_orders_validate` | Validate orders before uploading (max 1000/batch) |
-| `getklar_orders_upload` | Upload/upsert orders (max 1000/batch, v1 or v2) |
+| Tool | Description | API Endpoints |
+|------|-------------|---------------|
+| `getklar_orders_status` | Get status of last order submissions | `GET /orders/status` |
+| `getklar_orders_validate` | Validate orders before uploading (max 1000/batch, v1 or v2) | `POST /12.2022/orders/validate` + `POST /07.2025/orders/validate` |
+| `getklar_orders_upload` | Upload/upsert orders (max 1000/batch, v1 or v2) | `POST /12.2022/orders/json` + `POST /07.2025/orders/json` |
 
 ### Refunds
 
-| Tool | Description |
-|------|-------------|
-| `getklar_refunds_status` | Get status of last refund submissions |
-| `getklar_refunds_validate` | Validate refunds before uploading (max 1000/batch) |
-| `getklar_refunds_upload` | Upload/upsert refunds (max 1000/batch) |
+| Tool | Description | API Endpoint |
+|------|-------------|--------------|
+| `getklar_refunds_status` | Get status of last refund submissions | `GET /refunds/status` |
+| `getklar_refunds_validate` | Validate refunds before uploading (max 1000/batch) | `POST /04.2023/refunds/validate` |
+| `getklar_refunds_upload` | Upload/upsert refunds (max 1000/batch) | `POST /04.2023/refunds/json` |
 
 ### COGS
 
-| Tool | Description |
-|------|-------------|
-| `getklar_cogs_status` | Get status of last COGS submissions |
-| `getklar_cogs_validate` | Validate COGS before uploading (max 1000/batch) |
-| `getklar_cogs_upload` | Upload/upsert COGS data (max 1000/batch) |
+| Tool | Description | API Endpoint |
+|------|-------------|--------------|
+| `getklar_cogs_status` | Get status of last COGS submissions | `GET /04.2024/cogs/status` |
+| `getklar_cogs_validate` | Validate COGS before uploading (max 1000/batch) | `POST /04.2024/cogs/validate` |
+| `getklar_cogs_upload` | Upload/upsert COGS data (max 1000/batch) | `POST /04.2024/cogs/json` |
 
 ### Logistics Costs
 
-| Tool | Description |
-|------|-------------|
-| `getklar_logistics_status` | Get status of last logistics costs submissions |
-| `getklar_logistics_validate` | Validate logistics costs (max 1000/batch) |
-| `getklar_logistics_upload` | Upload/upsert logistics costs (max 1000/batch) |
+| Tool | Description | API Endpoint |
+|------|-------------|--------------|
+| `getklar_logistics_status` | Get status of last logistics costs submissions | `GET /04.2024/logistics-costs/status` |
+| `getklar_logistics_validate` | Validate logistics costs (max 1000/batch) | `POST /04.2024/logistics-costs/validate` |
+| `getklar_logistics_upload` | Upload/upsert logistics costs (max 1000/batch) | `POST /04.2024/logistics-costs/json` |
 
 ### Transaction Costs
 
-| Tool | Description |
-|------|-------------|
-| `getklar_transaction_status` | Get status of last transaction costs submissions |
-| `getklar_transaction_validate` | Validate transaction costs (max 1000/batch) |
-| `getklar_transaction_upload` | Upload/upsert transaction costs (max 1000/batch) |
+| Tool | Description | API Endpoint |
+|------|-------------|--------------|
+| `getklar_transaction_status` | Get status of last transaction costs submissions | `GET /06.2024/transaction-costs/status` |
+| `getklar_transaction_validate` | Validate transaction costs (max 1000/batch) | `POST /06.2024/transaction-costs/validate` |
+| `getklar_transaction_upload` | Upload/upsert transaction costs (max 1000/batch) | `POST /06.2024/transaction-costs/json` |
 
 ### Attribution
 
-| Tool | Description |
-|------|-------------|
-| `getklar_attribution_report` | Get attribution report (requires refresh token) |
+| Tool | Description | API Endpoints |
+|------|-------------|---------------|
+| `getklar_attribution_report` | Get attribution report (requires refresh token) | `POST /auth/token` + `GET /attribution/report` |
 
 ## Attribution Models
 
