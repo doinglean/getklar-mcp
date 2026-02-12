@@ -12,4 +12,5 @@ export default defineConfig({
   bundle: true,
   minify: false,
   shims: true,
+  banner: { js: '#!/usr/bin/env node' },
 });
